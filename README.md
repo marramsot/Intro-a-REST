@@ -1,18 +1,26 @@
 # El Buen Mandado
 
-## Módulo 56 - Modelos del e-commerce
+## Módulo 57 - Registrando modelos en el Django Admin
 
 Proyecto de comercio electrónico desarrollado con Django
 y Docker como parte de la formación de Desarrollador
 Full Stack Python en EBAC.
 
-## Aplicaciones y modelos
+## Actividades realizadas
 
-- `order_manager`: gestión de pedidos.
-- `address`: almacenamiento de direcciones.
-- `billing_profile`: perfiles de facturación.
-- `cart`: carrito de compras.
-- `product`: información de productos.
+- Personalización del modelo Order.
+- Creación de relaciones con el perfil de facturación,
+  carrito y direcciones.
+- Creación y aplicación de migraciones.
+- Registro de modelos en Django Admin.
+
+## Modelos registrados
+
+- Order: gestión de pedidos.
+- Address: almacenamiento de direcciones.
+- BillingProfile: perfiles de facturación.
+- Cart: carrito de compras.
+- Product: información de productos.
 
 ## Tecnologías utilizadas
 
@@ -29,34 +37,24 @@ Iniciar los contenedores:
 docker compose up -d
 ```
 
-Crear las migraciones:
-
-```bash
-docker compose exec -w /app/src web python manage.py makemigrations
-```
-
 Aplicar las migraciones:
 
 ```bash
 docker compose exec -w /app/src web python manage.py migrate
 ```
 
-Acceder al proyectop:
+Crear un superusuario:
 
-http://localhost:8000
+```bash
+docker compose exec -w /app/src web python manage.py createsuperuser
+```
+
+Acceder al administrador:
+
+http://localhost:8000/admin/
 
 Detener los contenedores:
 
 ```bash
 docker compose stop
 ```
-
-## Créditos
-
-Proyecto basado en la plantilla
-[Docker Django Example](https://github.com/nickjj/docker-django-example)
-de Nick Janetakis.
-
-## Autora
-
-Marisol Ramos Soto
