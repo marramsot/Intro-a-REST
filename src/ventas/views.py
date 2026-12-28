@@ -1,4 +1,11 @@
 from decimal import Decimal
+from datetime import timedelta
+from django.contrib.admin.views.decorators import staff_member_required
+from django.db.models import Sum
+from django.http import JsonResponse
+from django.utils import timezone
+from django.utils.decorators import method_decorator
+from django.views import View
 
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
@@ -116,3 +123,33 @@ def process_order(request):
     return HttpResponse(
         f"Pedido {order.id} registrado correctamente. Total: ${total:.2f}"
     )
+# Mostrar la página de gráfica de ventas
+@staff_member_required
+def grafica_ventas(request):
+    return render(request, "ventas/grafica_ventas.html")
+
+
+# Obtener los datos de ventas con Ajax
+@method_decorator(staff_member_required, name="dispatch")
+class SalesAjaxView(View):
+    def get(self, request, *args, **kwargs):
+        today = timezone.localdate()
+        start_date = today - timedelta(days=6)
+
+        labels = []
+        sales = []
+
+        for i in range(7):
+            date = start_date + timedelta(days=i)
+
+            total = OrderModel.objects.filter(
+                created_at__date=date
+            ).aggregate(total=Sum("total"))["total"] or 0
+
+            labels.append(date.strftime("%d/%m"))
+            sales.append(float(total))
+
+        return JsonResponse({
+            "labels": labels,
+            "data": sales,
+        })

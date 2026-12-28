@@ -14,4 +14,15 @@ urlpatterns = [
         views.process_order,
         name="process_order"
     ),
+
+        path(
+        "grafica/",
+        views.grafica_ventas,
+        name="grafica_ventas"
+    ),
+    path(
+        "grafica/datos/",
+        views.SalesAjaxView.as_view(),
+        name="sales_data"
+    ),
 ]

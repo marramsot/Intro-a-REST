@@ -1,6 +1,6 @@
 # El Buen Mandado
 
-## Módulo 57 - Registrando modelos en el Django Admin
+## Módulo 58 – Gráfica de Ventas
 
 Proyecto de comercio electrónico desarrollado con Django
 y Docker como parte de la formación de Desarrollador
@@ -8,19 +8,13 @@ Full Stack Python en EBAC.
 
 ## Actividades realizadas
 
-- Personalización del modelo Order.
-- Creación de relaciones con el perfil de facturación,
-  carrito y direcciones.
-- Creación y aplicación de migraciones.
-- Registro de modelos en Django Admin.
-
-## Modelos registrados
-
-- Order: gestión de pedidos.
-- Address: almacenamiento de direcciones.
-- BillingProfile: perfiles de facturación.
-- Cart: carrito de compras.
-- Product: información de productos.
+- Integración de Chart.js mediante CDN.
+- Creación de una vista de ventas con Ajax.
+- Consulta de ventas de los últimos siete días.
+- Envío de datos en formato JSON.
+- Configuración de URLs.
+- Creación de una gráfica de barras.
+- Acceso a la gráfica para usuarios administradores.
 
 ## Tecnologías utilizadas
 
@@ -28,8 +22,16 @@ Full Stack Python en EBAC.
 - Django
 - Docker
 - Docker Compose
+- HTML
+- CSS
+- JavaScript
+- jQuery
+- Ajax
+- Chart.js
 
 ## Ejecución del proyecto
+
+Si no existe el archivo .env, crearlo a partir de .env.example.
 
 Iniciar los contenedores:
 
@@ -52,6 +54,14 @@ docker compose exec -w /app/src web python manage.py createsuperuser
 Acceder al administrador:
 
 http://localhost:8000/admin/
+
+Acceder a la página de ventas:
+
+http://localhost:8000/ventas/
+
+Acceder a la gráfica de ventas:
+
+http://localhost:8000/ventas/grafica/
 
 Detener los contenedores:
 

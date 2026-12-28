@@ -1,0 +1,95 @@
+{% extends "layouts/index.html" %}
+{% load static %}
+
+{% block title %}Gráfica de Ventas | El Buen Mandado{% endblock %}
+
+{% block body %}
+  <style>
+    .grafica-container {
+      width: min(90vw, 900px);
+      padding: 30px 20px;
+    }
+
+    .grafica-title {
+      font-size: 32px;
+      font-weight: bold;
+      color: #166534;
+    }
+
+    .grafica-subtitle {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .navigation {
+      margin: 15px 0 25px;
+    }
+
+    .navigation a {
+      color: #166534;
+      margin-right: 15px;
+    }
+
+    .grafica-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CCCCCC;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      color: #166534;
+      margin-bottom: 20px;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 350px;
+      width: 100%;
+    }
+
+    #mensaje-error {
+      color: #B91C1C;
+      margin-top: 15px;
+    }
+  </style>
+
+  <div class="grafica-container">
+
+    <h1 class="grafica-title">El Buen Mandado</h1>
+    <h2 class="grafica-subtitle">Gráfica de ventas</h2>
+
+    <nav class="navigation">
+      <a href="{% url 'home' %}">Inicio</a>
+      <a href="{% url 'ventas' %}">Ventas</a>
+    </nav>
+
+    <section class="grafica-card">
+      <h3 class="section-title">
+        Ventas de los últimos 7 días
+      </h3>
+
+      <div class="chart-container">
+        <canvas
+          id="salesChart"
+          data-url="{% url 'sales_data' %}"
+          role="img"
+          aria-label="Gráfica de ventas de los últimos siete días">
+        </canvas>
+      </div>
+
+      <p id="mensaje-error"></p>
+    </section>
+
+  </div>
+
+  <!-- Librerías de jQuery y Chart.js -->
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Script de la gráfica -->
+  <script defer src="{% static 'ventas/js/grafica_ventas.js' %}"></script>
+
+{% endblock %}
