@@ -1,6 +1,6 @@
 # El Buen Mandado
 
-## Módulo 59 – Forms
+## Módulo 60 – Django Templates II
 
 Proyecto de comercio electrónico desarrollado con Django
 y Docker como parte de la formación de Desarrollador
@@ -8,22 +8,23 @@ Full Stack Python en EBAC.
 
 ## Actividades realizadas
 
-- Creación de un ModelForm para el registro de usuarios.
-- Integración del formulario con el modelo User de Django.
-- Configuración de campos, etiquetas y widgets.
-- Validación de nombres de usuario duplicados.
-- Validación y confirmación de contraseñas.
-- Almacenamiento seguro de contraseñas.
-- Creación de la vista y URL de registro.
-- Diseño de la plantilla HTML del formulario.
-- Implementación de mensajes de error y confirmación.
-- Pruebas de registro desde el navegador.
-- Comprobación de los usuarios en Django Admin.
+- Implementación de filtros en Django Templates.
+- Uso de los filtros capfirst, floatformat y default.
+- Recorrido de productos mediante ciclos for.
+- Uso de forloop.counter para obtener el número de iteración.
+- Aplicación del filtro divisibleby para distinguir iteraciones pares.
+- Alternancia de colores en las tarjetas de productos.
+- Herencia de plantillas mediante extends y block.
+- Creación de una plantilla reutilizable para los productos.
+- Uso de include con variables.
+- Comprobación de las migraciones aplicadas.
+- Verificación del funcionamiento desde el navegador.
 
 ## Tecnologías utilizadas
 
 - Python
 - Django
+- Django Templates
 - Django ModelForm
 - Docker
 - Docker Compose
@@ -73,6 +74,14 @@ http://localhost:8000/register/
 Acceder al administrador:
 
 http://localhost:8000/admin/
+
+Acceder al listado de productos:
+
+http://localhost:8000/products/
+
+Acceder a los productos del usuario:
+
+http://localhost:8000/my-products/
 
 Acceder a la página de ventas:
 
