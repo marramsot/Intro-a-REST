@@ -5,7 +5,8 @@ from pages import views
 
 urlpatterns = [
     path("", views.home, name="home"),
-
+    # Ruta de registro de usuarios
+    path("register/", views.register, name="register"),
     # Rutas de productos
     path("products/", views.product_list, name="product_list"),
     path("my-products/", views.ProtectedListView.as_view(), name="my_products"),

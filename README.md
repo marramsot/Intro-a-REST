@@ -1,6 +1,6 @@
 # El Buen Mandado
 
-## Módulo 58 – Gráfica de Ventas
+## Módulo 59 – Forms
 
 Proyecto de comercio electrónico desarrollado con Django
 y Docker como parte de la formación de Desarrollador
@@ -8,18 +8,23 @@ Full Stack Python en EBAC.
 
 ## Actividades realizadas
 
-- Integración de Chart.js mediante CDN.
-- Creación de una vista de ventas con Ajax.
-- Consulta de ventas de los últimos siete días.
-- Envío de datos en formato JSON.
-- Configuración de URLs.
-- Creación de una gráfica de barras.
-- Acceso a la gráfica para usuarios administradores.
+- Creación de un ModelForm para el registro de usuarios.
+- Integración del formulario con el modelo User de Django.
+- Configuración de campos, etiquetas y widgets.
+- Validación de nombres de usuario duplicados.
+- Validación y confirmación de contraseñas.
+- Almacenamiento seguro de contraseñas.
+- Creación de la vista y URL de registro.
+- Diseño de la plantilla HTML del formulario.
+- Implementación de mensajes de error y confirmación.
+- Pruebas de registro desde el navegador.
+- Comprobación de los usuarios en Django Admin.
 
 ## Tecnologías utilizadas
 
 - Python
 - Django
+- Django ModelForm
 - Docker
 - Docker Compose
 - HTML
@@ -45,11 +50,25 @@ Aplicar las migraciones:
 docker compose exec -w /app/src web python manage.py migrate
 ```
 
+Comprobar las migraciones:
+
+```bash
+docker compose exec -w /app/src web python manage.py showmigrations
+```
+
 Crear un superusuario:
 
 ```bash
 docker compose exec -w /app/src web python manage.py createsuperuser
 ```
+
+Acceder a la página de inicio:
+
+http://localhost:8000/
+
+Acceder al formulario de registro:
+
+http://localhost:8000/register/
 
 Acceder al administrador:
 

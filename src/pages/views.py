@@ -2,6 +2,8 @@ import os
 
 from django import get_version
 from django.conf import settings
+from django.contrib import messages
+
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -9,7 +11,8 @@ from django.views.generic import ListView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from .clases import producto, cliente
 from .models import ProductModel
-from .forms import ProductForm
+
+from .forms import ProductForm, RegisterForm
 
 
 # Página de inicio
@@ -107,3 +110,26 @@ class ProtectedProductDeleteView(LoginRequiredMixin, DeleteView):
 
     def get_success_url(self):
         return reverse_lazy("my_products")
+    
+    # Registro de nuevos usuarios
+def register(request):
+    if request.method == "POST":
+        form = RegisterForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                "Usuario registrado correctamente."
+            )
+
+            return redirect("register")
+    else:
+        form = RegisterForm()
+
+    return render(
+        request,
+        "pages/register.html",
+        {"form": form},
+    )
