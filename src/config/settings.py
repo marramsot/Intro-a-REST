@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     "billing_profile.apps.BillingProfileConfig",
     "cart.apps.CartConfig",
     "product.apps.ProductConfig",
+    "api.apps.ApiConfig",
+    "rest_framework",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",

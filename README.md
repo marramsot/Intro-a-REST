@@ -1,6 +1,6 @@
 # El Buen Mandado
 
-## Módulo 60 – Django Templates II
+## Módulo 61 – Intro a REST
 
 Proyecto de comercio electrónico desarrollado con Django
 y Docker como parte de la formación de Desarrollador
@@ -8,22 +8,28 @@ Full Stack Python en EBAC.
 
 ## Actividades realizadas
 
-- Implementación de filtros en Django Templates.
-- Uso de los filtros capfirst, floatformat y default.
-- Recorrido de productos mediante ciclos for.
-- Uso de forloop.counter para obtener el número de iteración.
-- Aplicación del filtro divisibleby para distinguir iteraciones pares.
-- Alternancia de colores en las tarjetas de productos.
-- Herencia de plantillas mediante extends y block.
-- Creación de una plantilla reutilizable para los productos.
-- Uso de include con variables.
+- Instalación y configuración de Django REST Framework.
+- Creación de la aplicación api.
+- Creación de un serializador para ProductModel.
+- Implementación de una API REST mediante APIView.
+- Implementación del método GET para consultar productos.
+- Implementación del método POST para crear productos.
+- Implementación del método PUT para actualizar productos.
+- Implementación del método PATCH para actualizar campos específicos.
+- Implementación del método DELETE para eliminar productos.
+- Configuración de las URLs de la API.
+- Intercambio de información en formato JSON.
+- Validación de datos y uso de códigos de estado HTTP.
+- Autenticación para la modificación de productos.
 - Comprobación de las migraciones aplicadas.
-- Verificación del funcionamiento desde el navegador.
+- Pruebas de los métodos HTTP mediante Postman.
+- Verificación de los cambios en la base de datos.
 
 ## Tecnologías utilizadas
 
 - Python
 - Django
+- Django REST Framework
 - Django Templates
 - Django ModelForm
 - Docker
@@ -34,15 +40,34 @@ Full Stack Python en EBAC.
 - jQuery
 - Ajax
 - Chart.js
+- JSON
+- Postman
+
+## Métodos HTTP de la API
+
+| Método | Endpoint | Operación |
+| --- | --- | --- |
+| GET | /api/v1/products/ | Listar productos |
+| GET | /api/v1/products/{id}/ | Consultar un producto |
+| POST | /api/v1/products/ | Crear un producto |
+| PUT | /api/v1/products/{id}/ | Actualizar un producto |
+| PATCH | /api/v1/products/{id}/ | Actualizar parcialmente un producto |
+| DELETE | /api/v1/products/{id}/ | Eliminar un producto |
 
 ## Ejecución del proyecto
 
 Si no existe el archivo .env, crearlo a partir de .env.example.
 
-Iniciar los contenedores:
+Construir e iniciar los contenedores:
 
 ```bash
-docker compose up -d
+docker compose up -d --build
+```
+
+Comprobar la configuración del proyecto:
+
+```bash
+docker compose exec -w /app/src web python manage.py check
 ```
 
 Aplicar las migraciones:
@@ -90,6 +115,14 @@ http://localhost:8000/ventas/
 Acceder a la gráfica de ventas:
 
 http://localhost:8000/ventas/grafica/
+
+Acceder a la API REST de productos:
+
+http://localhost:8000/api/v1/products/
+
+Para realizar las pruebas de creación, actualización y eliminación
+desde Postman, utilizar Basic Auth con las credenciales del usuario
+autorizado en el entorno local de desarrollo.
 
 Detener los contenedores:
 
